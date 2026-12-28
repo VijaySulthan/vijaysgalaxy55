@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit | Space Missions & Potentially Habitable Exoplanets &amp; Cosmic Future</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap"><strong><i></i>ORBIT</strong><nav><button id="all" class="on">Missions</button><button id="exoTab">Habitability</button><button id="cosmicTab">Cosmic Future</button><button id="saved">Saved</button><button id="about">Coverage</button></nav><label class="search"><span data-icon="search"></span><input type="search" placeholder="Search missions, crew, tools" aria-label="Search missions, crew, tools"></label></div></header>
+<div id="missionPage"><section><div class="wrap"><small>GLOBAL MISSION ARCHIVE</small><h1>Space Missions<b>.</b></h1><p>Explore the missions that shaped our understanding<br> of Earth, the solar system, and beyond.</p></div></section>
+<main class="wrap">
+<div class="filters">
+<label data-icon="planet"><select aria-label="Destination" id="dest"><option value="">All destinations</option></select></label>
+<label data-icon="globe"><select aria-label="Country" id="country"><option value="">All countries</option></select></label>
+<label data-icon="pulse"><select aria-label="Status" id="statusFilter"><option value="">All statuses</option></select></label>
+<button id="clear" hidden>Reset</button>
+<label class="sort" data-icon="sort"><select id="order" aria-label="Sort missions"><option>Featured</option><option>Newest</option><option>Oldest</option><option>Name A–Z</option></select></label>
+<div class="views"><button data-icon="grid" class="on" aria-label="Grid view"></button><button data-icon="list" aria-label="List view"></button></div>
+</div>
+<h2 aria-live="polite"></h2><div id="cards"></div>
+<footer>Orbit &nbsp; / &nbsp; December 2026 archive · Illustrative artwork</footer></main></div>
+<div id="worldPage" hidden>
+<div class="worldHero"><div class="wrap"><small>BEYOND THE SOLAR SYSTEM</small><h1>Potentially Habitable <span>Exoplanets<b>.</b></span></h1>
+<p>The <strong>Goldilocks zone</strong>, also called the habitable zone, is the region around a star where a rocky planet with a suitable atmosphere could have liquid water on its surface.</p>
+<button id="method">How to read the evidence</button></div></div>
+<main class="wrap">
+<details class="lifeGuide">
+<summary>Goldilocks zone &amp; key terms</summary>
+<p>Imagine moving Earth toward the Sun. More sunlight could warm the oceans until they evaporate. Move it far enough away and the surface could freeze. Between these extremes lies the Goldilocks zone. Its boundaries depend on the star and the planet’s atmosphere.</p>
+<div class="zoneBand" aria-label="Increasing distance from the star, schematic"><span>Too hot</span><span>Goldilocks zone</span><span>Too cold</span></div>
+<p>Being in the zone tells us where to look. Scientists still need evidence of water, an atmosphere and conditions that could sustain life.</p>
+<dl>
+<div><dt>Exoplanet &amp; host star</dt><dd>An exoplanet is a planet beyond our solar system. The star it orbits is its host. A dim red dwarf has a habitable zone much closer in than the Sun’s.</dd></div>
+<div><dt>Stellar flux</dt><dd>The energy from the star reaching each unit of area at the planet’s orbit per second. A value of 0.8 × Earth means 80% of the sunlight Earth receives per unit area.</dd></div>
+<div><dt>Albedo</dt><dd>The fraction of incoming light a planet reflects. Bright clouds and ice reflect more light, leaving less energy to warm the planet.</dd></div>
+<div><dt>Greenhouse effect</dt><dd>Gases such as water vapor and carbon dioxide absorb and reemit infrared radiation, warming the surface. Strong warming can make a planet too hot for liquid water.</dd></div>
+<div><dt>Equilibrium temperature</dt><dd>An estimate based on how much energy a planet absorbs and radiates away. It omits greenhouse warming, so the actual surface can be much warmer.</dd></div>
+<div><dt>Tidal locking</dt><dd>When a planet spins once per orbit, one side always faces its star. Winds or ocean currents could carry heat to the permanent night side.</dd></div>
+<div><dt>Stellar flares</dt><dd>Sudden bursts of radiation from a star. Frequent, powerful flares can change atmospheric chemistry and contribute to atmospheric loss.</dd></div>
+<div><dt>Biosignature</dt><dd>A clue that life may be present, such as a combination of gases that is hard to sustain together. Researchers must also test whether geology or sunlight could explain it.</dd></div>
+</dl>
+<a href="https://science.nasa.gov/exoplanets/what-is-the-habitable-zone-or-goldilocks-zone/">Explore NASA’s guide to the Goldilocks zone</a>
+</details>
+<div class="filters">
+<label><select id="sample" aria-label="Planet group"><option value="">All groups</option><option>Small worlds</option><option>Larger worlds</option><option>Borderline</option><option>Under review</option></select></label>
+<label><select id="sunType" aria-label="Host star"><option value="">All star types</option></select></label>
+<label><select id="technique" aria-label="Discovery method"><option value="">All methods</option></select></label>
+<button id="worldClear" hidden>Reset</button>
+<label class="sort"><select id="worldOrder" aria-label="Sort exoplanets"><option>Featured</option><option>Nearest first</option><option>Latest reports</option><option>Shortest orbit</option><option>Name A–Z</option></select></label>
+</div>
+<h2 id="worldCount" aria-live="polite"></h2>
+<p class="warning">No planet here is known to support life. Images are artist impressions.</p>
+<div id="worldCards" role="region" aria-label="Potentially Habitable Exoplanets"></div>
+<footer>Orbit · Potentially Habitable Exoplanets · 22 December 2026</footer></main></div>
+<main id="cosmicPage" hidden>
+<div class="storyHero"><div class="wrap">
+<small>COSMIC FUTURE · ORBIT</small>
+<h1>The future of Earth, the Sun and the universe</h1>
+<p>Which will happen first, Earth losing its oceans or the Sun running out of fuel? The answer starts with the light that keeps us alive.</p>
+<div class="jump"><button id="toTimeline">Explore the timeline</button><button id="toFates">Compare three endings</button></div>
+</div></div>
+<div class="story" role="article" aria-label="The future of Earth, the Sun and the universe">
+<p>Imagine standing on a beach a billion years from now. The Sun would still be shining. The day might look familiar from a distance. But even if the sea were still there, you might need to bring your own oxygen.</p>
+<h2>How Earth could lose its breathable air</h2>
+<figure><div class="cosmicArt earth" role="img" aria-label="Earth’s curved horizon beneath a glowing orange Sun"></div><figcaption>A brighter Sun will change Earth’s climate long before it swells into a red giant. <span>ORBIT · AI illustration</span></figcaption></figure>
+<p>Earth has already lived through about 4.5 billion years of change. A thousand years from now, our choices will have helped shape its climate. In 100 million years, moving continents could redraw entire coastlines. Over the next 500 million years, a slower change will grow increasingly important. The Sun is getting brighter.</p>
+<p>As sunlight intensifies, warmer conditions can speed up chemical reactions between rainwater and rock. Over geological time, those reactions draw carbon dioxide out of the air. That helps cool the planet, but it also leaves less carbon dioxide for photosynthesis. As photosynthesis declines, so does the supply of fresh oxygen.</p>
+<p>In <a href="https://www.nature.com/articles/s41561-021-00693-5">a 2021 modelling study</a>, Kazumi Ozaki and Christopher Reinhard estimated that Earth’s oxygen-rich atmosphere has roughly another billion years left. In their simulations, oxygen typically fell sharply while the planet still had surface water. Complex life that depends on oxygen could face a crisis well before the oceans disappear.</p>
+<p>Later, more water could evaporate into the atmosphere. Water vapor traps heat, which drives further evaporation. With enough incoming sunlight, this feedback could eventually cost Earth its oceans.</p>
+<h2>What will remain of the Sun?</h2>
+<figure><div class="cosmicArt nebula" role="img" aria-label="A hot stellar core inside rings of turquoise and gold gas"></div><figcaption>The exposed core of a dying star can illuminate the gas it shed. <span>ORBIT · AI illustration</span></figcaption></figure>
+<p>Our Sun is about 4.6 billion years old. Deep in its core, hydrogen nuclei fuse into helium. The Sun has roughly another five billion years of this relatively steady phase ahead of it.</p>
+<p>Once the core runs low on hydrogen, it will contract and heat up. Hydrogen fusion will continue in a shell around it, and the Sun’s outer layers will swell. As a <b>red giant</b>, the Sun will likely engulf Mercury and Venus. Earth’s fate depends on competing effects. As the Sun sheds mass, Earth’s orbit tends to widen. Tidal forces can pull it back inward.</p>
+<p>Eventually the Sun will fuse helium into carbon and oxygen. After that fuel runs low, the outer layers will drift away. The exposed hot core may light up the expanding gas as a planetary nebula. Despite the name, the glowing shell comes from a dying star.</p>
+<p>The core left behind will be a <b>white dwarf</b>, roughly the size of Earth, slowly radiating its stored heat. The Sun lacks the mass to explode as a supernova. <a href="https://science.nasa.gov/sun/facts/">Explore the Sun’s life cycle at NASA</a>.</p>
+<h2>Will Andromeda meet the Milky Way?</h2>
+<figure><div class="cosmicArt galaxies" role="img" aria-label="Two tilted spiral galaxies approaching one another"></div><figcaption>A close pass is one possible future for Andromeda and the Milky Way. <span>ORBIT · AI illustration</span></figcaption></figure>
+<p>We can measure how quickly Andromeda is approaching us more easily than we can measure its sideways motion. Over billions of years, a small difference in that sideways speed can turn a close encounter into a much wider pass.</p>
+<p>A <a href="https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/">2025 analysis using Hubble and Gaia observations</a> found a roughly even chance that the two galaxies will merge within ten billion years. The gravity of smaller neighbors, including the Large Magellanic Cloud, helps tip the balance. Even in a merger, the vast gaps between stars make direct stellar collisions rare. Gravity could rearrange the night sky without our Sun ever touching another star.</p>
+<h2>The last stars to shine</h2>
+<p>The biggest stars have the most fuel, yet they spend it fastest. A massive blue star can live for only a few million years before its core collapses, leaving a neutron star or black hole. A Sun-like star can spend about ten billion years fusing hydrogen in its core. The smallest red dwarfs use their fuel so slowly that they could shine for trillions of years.</p>
+<p>The universe is only about 13.8 billion years old. No one has seen one of those tiny stars reach old age. We infer their lifetimes from models of how energy and matter move inside them.</p>
+<aside class="future" tabindex="-1">
+<small>TIME FROM TODAY · APPROXIMATE</small>
+<h2>A timeline of the far future</h2>
+<div id="eraControls" hidden>
+<input type="range" min="0" max="5" value="0" aria-label="Time from today" id="era">
+<div class="eraRow"><button id="earlier">Earlier</button><span id="eraCount"></span><button id="later">Later</button></div>
+</div>
+<dl aria-live="polite">
+<div><dt>1 billion years</dt><dd>Atmospheric oxygen on Earth could fall sharply.</dd></div>
+<div><dt>5 billion years</dt><dd>The Sun approaches the end of core hydrogen fusion.</dd></div>
+<div><dt>10 billion years</dt><dd>The Sun should be a white dwarf. Andromeda may still be a separate galaxy.</dd></div>
+<div><dt>100 billion years</dt><dd>If expansion keeps accelerating as expected, light from distant galaxies outside our local group will be increasingly faint and stretched to longer wavelengths.</dd></div>
+<div><dt>Trillions of years</dt><dd>The smallest red dwarfs begin to exhaust their fuel. Fresh gas for new stars grows scarce.</dd></div>
+<div><dt>Far beyond</dt><dd>Even black holes could slowly evaporate if the predicted process called Hawking radiation operates over these immense timescales.</dd></div>
+</dl></aside>
+<h2 id="fates" tabindex="-1">Three possible futures for the universe</h2>
+<p>The expansion of the universe is accelerating. Astronomers use the term <a href="https://science.nasa.gov/missions/hubble/dark-energy-changes-the-universe/">dark energy</a> for the unknown cause. What happens next depends on how it behaves over time.</p>
+<div id="fateChoices" role="group" aria-label="Choose a cosmic outcome" hidden><button>Big Freeze</button><button>Big Crunch</button><button>Big Rip</button></div>
+<div id="fatePanels" aria-live="polite">
+<div><h3>Big Freeze</h3>
+<p>In the simplest standard model, dark energy keeps a constant density as space expands. Distant, unbound galaxies drift farther apart. Star formation dwindles, stars fade, and their remnants cool. Think of a hot cup of tea in a room. Once both reach the same temperature, the heat difference can no longer power an engine. On a cosmic scale, this dwindling supply of usable energy is called heat death.</p></div>
+<div><h3>Big Crunch</h3>
+<p>If the contents of the universe evolve in a way that reverses expansion, space could begin contracting. Matter and radiation would become increasingly dense and hot. This would require a departure from the standard picture of constant, positive dark energy.</p></div>
+<div><h3>Big Rip</h3>
+<p>In a more extreme hypothesis, the density of dark energy grows as space expands. If it grows rapidly enough, even galaxies, planetary systems and eventually atoms could be pulled apart. Observations have yet to establish that dark energy behaves this way.</p></div>
+</div>
+<h2>Could humanity outlive the Sun?</h2>
+<p>A settlement on Mars might buy time, but it would share our aging Sun. To live beyond the red giant era, future generations might build self-sufficient habitats or travel to other stars. A long-lived red dwarf could offer a source of energy for trillions of years. Reaching one and sustaining a community there remain open engineering problems.</p>
+<p>Our species has been here for roughly 300,000 years. In that brief interval we have learned to read the histories of stars from their light. Somewhere around another star, could someone be asking the same questions about their future?</p>
+<p>Look closely at <a href="https://science.nasa.gov/asset/webb/webbs-first-deep-field-nircam-image/">Webb’s first deep field</a>. The curved streaks are distant galaxies whose light has been bent by the gravity of a nearer galaxy cluster. That light left some of them billions of years before Earth formed. To work out what our own galaxy might become, we start by looking into the past.</p>
+<a class="storyLink" href="#exoplanets">Explore potentially habitable exoplanets →</a>
+</div>
+</main>
+<dialog><button id="closeDialog" aria-label="Close">×</button><article></article></dialog>
+<script src="data.js"></script><script src="profiles.js"></script><script src="catalog.js"></script><script src="app.js"></script><script src="worlds.js"></script><script src="explore.js"></script>
+</html>
