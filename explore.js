@@ -106,11 +106,17 @@ $('#method').onclick=()=>{
  '<p>Transits measure dips in starlight and usually constrain radius. Radial velocity tracks the motion of a star and usually gives a lower limit on mass. A missing value means we have no reliable measurement in this edition.</p>'+
  '<h3>Reference catalogs</h3><div class="refs">'+sourceLink(nasaZone,'NASA · Habitable zones')+sourceLink(lab,'University of Puerto Rico · Habitable Worlds Catalog')+sourceLink(catalogIndex,'Comparative list and candidate tables')+sourceLink('https://exoplanetarchive.ipac.caltech.edu/','NASA Exoplanet Archive')+'</div></div>')
 }
-function switchPage(planetMode,cosmic=false){
+$('.planetGrid').onclick=e=>{
+ const pick=e.target.closest('[data-solar]')
+ if(pick)show($('#planet'+pick.dataset.solar).innerHTML)
+}
+function switchPage(planetMode,cosmic=false,solar=false){
+ $('#solarPage').hidden=!solar
+ $('#solarTab').classList.toggle('on',solar)
  $('#cosmicPage').hidden=!cosmic
- $('.search').hidden=cosmic
+ $('.search').hidden=cosmic||solar
  $('#cosmicTab').classList.toggle('on',cosmic)
- if(cosmic){
+ if(cosmic||solar){
   for(const id of ['all','saved','exoTab'])$('#'+id).classList.remove('on')
   $('#missionPage').hidden=$('#worldPage').hidden=true
   return
@@ -151,9 +157,10 @@ for(const id of ['all','saved','about']){
 if(typeof window!=='undefined'){
  const navigate=()=>{
   if(dialog.open)dialog.close()
-  switchPage(location.hash==='#exoplanets',['#blog','#cosmic-future'].includes(location.hash))
+  switchPage(location.hash==='#exoplanets',['#blog','#cosmic-future'].includes(location.hash),location.hash==='#solar-system')
   window.scrollTo(0,0)
  }
+ $('#solarTab').onclick=()=>{location.hash='solar-system'}
  $('#cosmicTab').onclick=()=>{location.hash='cosmic-future'}
  $('#exoTab').onclick=()=>{
   switchPage(true)
@@ -162,12 +169,12 @@ if(typeof window!=='undefined'){
  for(const id of ['all','saved','about']){
   const openMissions=$('#'+id).onclick
   $('#'+id).onclick=()=>{
-   if(['#blog','#cosmic-future','#exoplanets'].includes(location.hash))history.replaceState(null,'',location.href.split('#')[0])
+   if(['#blog','#cosmic-future','#exoplanets','#solar-system'].includes(location.hash))history.replaceState(null,'',location.href.split('#')[0])
    openMissions()
   }
  }
  window.addEventListener('hashchange',navigate)
- if(['#blog','#cosmic-future','#exoplanets'].includes(location.hash))navigate()
+ if(['#blog','#cosmic-future','#exoplanets','#solar-system'].includes(location.hash))navigate()
 }
 
 function setupCosmicFuture(){
