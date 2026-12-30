@@ -166,3 +166,19 @@ choices.forEach((button,i)=>{
  assert.equal(button['aria-pressed'],'true')
 })
 console.log('Timeline, scenarios and embedded artwork checked')
+location.hash='#solar-system'
+navigate()
+assert.equal(elements['#solarPage'].hidden,false)
+assert.equal(elements['#missionPage'].hidden,true)
+assert.equal(elements['.search'].hidden,true)
+const solarTemplates=[...standalone.matchAll(/<template id="planet(\d)">(.*?)<\/template>/gs)]
+assert.equal(solarTemplates.length,8)
+for(const [,i,profile] of solarTemplates){
+ document.querySelector('#planet'+i).innerHTML=profile
+ elements['.planetGrid'].onclick({target:{closest:()=>({dataset:{solar:i}})}})
+ assert(elements.article.innerHTML.includes('<h2>'+['Mercury','Venus','Earth','Mars','Jupiter','Saturn','Uranus','Neptune'][i]+'</h2>'))
+}
+location.hash='#exoplanets'
+navigate()
+assert(elements['#solarPage'].hidden&&!elements['#worldPage'].hidden)
+console.log('Solar System navigation and eight planet profiles checked')

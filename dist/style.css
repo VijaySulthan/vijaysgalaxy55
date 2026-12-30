@@ -178,3 +178,61 @@ time{display:block;font-size:14px;color:var(--lime);margin-bottom:4px}
  #fateChoices button{flex:1;padding-inline:4px}
  .cosmicArt{border-radius:10px}
 }
+
+/* Solar System */
+header .wrap{gap:clamp(14px,3vw,46px)}
+nav{gap:clamp(12px,1.8vw,30px)}
+nav button{white-space:nowrap}
+@media(max-width:1190px){
+ header .wrap{height:auto;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:12px 0}
+ .search{width:100%;max-width:310px;min-width:0}
+ nav{grid-column:1/-1;grid-row:2;justify-content:space-between;height:38px}
+}
+@media(max-width:690px){
+ nav{display:grid;grid-template-columns:repeat(3,1fr);height:auto;gap:4px}
+ nav button,nav button:nth-child(n+4){grid-column:auto;height:36px;font-size:clamp(11px,3.1vw,14px)}
+}
+#solarPage,.planetProfile{--lime:#ffd299}
+.solarHero{padding:clamp(38px,5vw,78px) 0;background:radial-gradient(circle at 98% 50%,#ffdea1 0 11%,#ff9732 11.5%,#f2691238 14%,transparent 31%),linear-gradient(100deg,#060912 32%,#221724)}
+.solarHero p{max-width:min(530px,68%);font-size:18px;color:#e1e6ec}
+.solarHero h1{font-size:clamp(28px,6vw,90px)}
+.solarGuide{max-width:1150px;padding-bottom:70px}
+.solarGuide>h2{margin:42px 0 10px;font-size:clamp(24px,3vw,34px)}
+.planetGrid,.solarNotes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:22px 0}
+.planetPick,.solarNotes>div,.compare{background:linear-gradient(140deg,#161e2b,#101319);border:1px solid #2c3542;border-radius:16px;padding:18px}
+.planetPick{display:flex;flex-direction:column;align-items:flex-start;color:#c0cad6;text-align:left;font-size:15px;line-height:1.45}
+.planetPick:hover,.planetPick:focus-visible{border-color:var(--lime)}
+.planetPick:hover .orb{transform:translateY(-4px)}
+.planetKind,.zones span,.solarLinks a,.compare summary{color:var(--lime)}
+.planetKind{font:13px monospace}
+.planetName{font-weight:bold;font-size:22px;color:white;margin:4px 0}
+.orb{display:block;position:relative;margin:2px auto 18px;width:84px;aspect-ratio:1;border-radius:50%;background:var(--skin);box-shadow:inset -22px -9px 24px #010312ca,inset 4px 3px 9px #fff4,0 0 20px #ffffff12;transition:transform .25s}
+.orb0{--skin:radial-gradient(circle at 35% 38%,#685e56 9%,transparent 11%),radial-gradient(circle at 60% 63%,#74645b 14%,transparent 16%),#ada298}
+.orb1{--skin:repeating-linear-gradient(155deg,#daa15e,#ffdfa1 12px,#e6ad6d 18px)}
+.orb2{--skin:radial-gradient(ellipse at 26% 25%,#729758 16%,transparent 18%),radial-gradient(ellipse at 45% 64%,#b6a55d 14%,transparent 17%),linear-gradient(#ebfbff,#358acf 22%,#124a90 80%,#fff)}
+.orb3{--skin:radial-gradient(ellipse at 38% 52%,#803b2a,transparent 42%),linear-gradient(#fbdcca,#d16740 15%,#c0522d)}
+.orb4{--skin:radial-gradient(ellipse 14px 8px at 40% 63%,#ac5239 65%,transparent),repeating-linear-gradient(6deg,#ad6940,#eed6b9 8px,#dfb481 16px)}
+.orb5{--skin:repeating-linear-gradient(165deg,#c49e6d,#f2d69e 13px)}
+.orb5:after{content:'';position:absolute;inset:35% -32%;border:5px solid #debb87;border-top-color:transparent;border-radius:50%;transform:rotate(-15deg)}
+.orb6{--skin:linear-gradient(80deg,#84c9d3,#b8f2ef,#47abc9)}
+.orb7{--skin:repeating-linear-gradient(15deg,#2458bd,#568ee3 16px,#395ece 26px)}
+.planetProfile h2{margin-bottom:10px}
+.planetProfile dl{gap:18px}
+.planetProfile dd{line-height:1.4}
+.compare summary{cursor:pointer;font-weight:bold}
+.compare>div{overflow:auto}
+.compare table{width:100%;text-align:left;border-collapse:collapse;margin:14px 0}
+.compare td,.compare th{padding:12px;border-bottom:1px solid var(--edge);white-space:nowrap}
+.compare th:first-child{position:sticky;left:0;background:#141b25}
+.solarNotes{grid-template-columns:repeat(2,minmax(0,1fr))}
+.solarGuide h3{margin:0 0 6px;font-size:19px}
+.zones{margin-top:22px}
+.zones>div{display:grid;grid-template-columns:24% 1fr;padding:20px 0;border-top:1px solid var(--edge);gap:10px}
+.solarLinks{display:flex;gap:16px;flex-wrap:wrap;line-height:1.6}
+@media(max-width:920px){.planetGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+ .solarNotes,.zones>div{grid-template-columns:1fr}
+ .planetGrid{gap:8px}.planetPick{padding:11px;font-size:14px}.planetKind{font-size:11px}
+ .planetPick .orb{width:68px}.solarHero p{font-size:15px;max-width:80%}
+ .solarHero{background-position:right center}
+}
